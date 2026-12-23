@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it as below."
+title: "Erdos Problems #96 (Disproof), #903, and #603: Convex Unit Distances, Block-Count Gaps in Pairwise Balanced Designs, and Unbounded Cardinal Set-Family Coloring in Lean 4.36.0"
+version: 0.1.0
+date-released: 2026-12-23
+license: Apache-2.0
+authors:
+  - family-names: Wildberger
+    given-names: Tyler
+    orcid: "https://orcid.org/0009-0004-8896-0539"
+keywords:
+  - Lean 4
+  - Mathlib
+  - Erdos Problem 96
+  - Erdos Problem 903
+  - Erdos Problem 603
+  - convex polygon unit distances
+  - pairwise balanced designs
+  - Erdos-Rado partition calculus

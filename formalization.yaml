@@ -1,0 +1,189 @@
+version: v0.4
+project:
+  name: "Erdos Problems #96 (Disproof), #903, and #603: Convex Unit Distances, Pairwise Balanced Designs, and Infinite Set-Family Coloring"
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib formalization resolving three unformalized dual-repo
+    Erdos problems aligned character for character with google-deepmind/formal-conjectures
+    (commit e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88):
+    (1) `Erdos96.erdos_96_disproved`, with exact Lean conclusion
+    `¬ ((fun n => (maxConvexUnitDistances n : ℝ)) =O[atTop] fun n => (n : ℝ))`, refuting the
+    linear unit-distance conjecture for convex polygons (marked `@[category research open]` in
+    upstream `FormalConjectures/ErdosProblems/96.lean`) by double-counting unordered `Sym2`
+    unit-distance pairs over the September 2026 Kruer-Kohlmeyer-Price middle-levels convex arc
+    construction (`Erdos97Proofs.exists_convex_unit_distance`);
+    (2) `Erdos903.erdos_903`, with exact Lean conclusion
+    `∀ p : ℕ, IsPrimePow p → ∀ H : Finset (Finset (Fin (p ^ 2 + p + 1))), H.IsPairwiseBalancedDesign → p ^ 2 + p + 1 < H.card → p ^ 2 + p + 1 + p ≤ H.card`,
+    formalizing Theorem 2 of Erdos, Fowler, Sos, and Wilson (1985) via a quadratic incidence bound
+    for blocks of size `≥ p + 2` and a Sherman-Morrison-Wilson incidence-kernel dimension argument
+    when all blocks have size `≤ p + 1`; and
+    (3) `Erdos603.erdos_603`, with exact Lean conclusion
+    `∀ C : Cardinal.{0}, ∃ (V : Type) (F : Set (Set V)), (∀ A ∈ F, Cardinal.mk A = ℵ₀) ∧ F.Pairwise (fun (A B : Set V) ↦ Cardinal.mk ↥(A ∩ B) ≠ 2) ∧ ⋃₀ F = Set.univ ∧ ∀ c : V → C.out, ∃ A ∈ F, ∀ x ∈ A, ∀ y ∈ A, c x = c y`,
+    formalizing the unbounded cardinal chromatic threshold of countably infinite set families
+    avoiding intersection size `2` via 2-uniform complete-graph edge hypergraphs on
+    `((2 ^ max C ℵ₀)⁺).out` and a zero-ordinal `WellFounded.min` Erdos-Rado ramified tree proof.
+    Verified with 0 placeholders, 0 custom axioms, and 0 `native_decide`.
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.CO
+  - math.MG
+  - math.LO
+  msc2020:
+  - '52C10'
+  - '05B05'
+  - '03E02'
+  - '68V20'
+sources:
+- title: 'Unit distances in convex polygons'
+  authors:
+  - Liam Kruer
+  - Jensen Kohlmeyer
+  - Liam Price
+  type: paper
+  relationship: formalizes
+  id: https://github.com/lkruer/erdos-96-97-proof
+  location: 'September 2026 paper, Sections 2-3 and Theorem 1.1'
+  note: >-
+    Disproves Erdos Problems #96 and #97 by embedding the d-regular middle-levels bipartite graph
+    onto two strictly convex arcs with base-5/base-25 coordinates, independent radial perturbations,
+    commuting unit rotations, and finite-descent k-core extraction.
+- title: 'On 2-designs'
+  authors:
+  - Paul Erdős
+  - Joel C. Fowler
+  - Vera T. Sós
+  - Richard M. Wilson
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1016/0097-3165(85)90064-0
+  location: 'Journal of Combinatorial Theory, Series A 38 (1985), Issue 2, pp. 131-142, Theorem 2'
+  note: >-
+    Proves that no pairwise balanced design (linear space) on v = p^2 + p + 1 points can have a
+    number of blocks b in the open interval (v, v + p), establishing Erdos Problem #903.
+- title: 'Erdos Problem #96'
+  authors:
+  - Thomas Bloom
+  type: web
+  relationship: formalizes
+  id: https://www.erdosproblems.com/96
+  location: 'Erdos Problems catalog entry #96'
+  note: >-
+    Catalogs the Erdos-Moser O(n) unit-distance conjecture for convex n-gons and its September 2026
+    disproof by Kruer, Kohlmeyer, and Price.
+- title: 'Erdos Problem #903'
+  authors:
+  - Thomas Bloom
+  type: web
+  relationship: formalizes
+  id: https://www.erdosproblems.com/903
+  location: 'Erdos Problems catalog entry #903'
+  note: >-
+    Catalogs the pairwise balanced design block-count gap t > p^2 + p + 1 => t >= p^2 + 2p + 1 for
+    prime powers p and its resolution by Erdos, Fowler, Sos, and Wilson (1985).
+- title: 'Erdos Problem #603'
+  authors:
+  - Thomas Bloom
+  type: web
+  relationship: formalizes
+  id: https://www.erdosproblems.com/603
+  location: 'Erdos Problems catalog entry #603'
+  note: >-
+    Catalogs Komjath's infinite set-family coloring problem with |A_i cap A_j| != 2 and its April
+    2026 resolution (prompted by Przemek Chojecki with GPT-5.4 Pro) establishing that no uniform
+    cardinal bound C exists.
+- title: 'On a combinatorial problem'
+  authors:
+  - Nicolaas Govert de Bruijn
+  - Paul Erdős
+  type: paper
+  relationship: background
+  id: https://www.erdosproblems.com/903
+  location: 'Nederl. Akad. Wetensch., Proc. 51 (1948), pp. 1277-1279 (= Indag. Math. 10, pp. 421-423)'
+  note: >-
+    Foundational b >= v inequality for pairwise balanced designs underlying the symmetric threshold
+    b = p^2 + p + 1 in Erdos Problem #903.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/tree/e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88
+  relationship: aligns_with
+  note: >-
+    Aligns character for character with FormalConjectures/ErdosProblems/{96,903,603}.lean and
+    FormalConjecturesForMathlib/{Geometry/Metric.lean, Geometry/2d.lean,
+    Combinatorics/Hypergraph/Finite.lean} at google-deepmind/formal-conjectures commit
+    e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88.
+status:
+  scope: >-
+    Complete unconditional Lean 4.36.0 proofs of Erdos96.erdos_96_disproved, Erdos903.erdos_903,
+    and Erdos603.erdos_603 over stock Mathlib v4.36.0 (0 placeholders, 0 custom axioms,
+    0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    framework: Google Antigravity
+    tool_setup: >-
+      Under Tyler Wildberger's direction, Gemini Carbon (running in Google Antigravity) drafted and
+      iteratively verified Erdos96Proofs.lean, Erdos903Proofs.lean, Erdos603Proofs.lean, and
+      Solution.lean (reusing the verified Erdos97Proofs.lean middle-levels convex arc library),
+      executed the M5 Max numerical PBD and middle-levels sweep, and verified compile-time
+      Audit.lean axiom checks, Challenge/Solution constant AST parity, and external
+      leanchecker --fresh Solution replay.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for character-for-character helper definition and theorem-signature parity with
+    google-deepmind/formal-conjectures commit e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88,
+    zero constant-AST mismatch between Challenge and Solution, canonical Lean identifier formatting
+    in comparator.json, zero native_decide usage, and standard axiom footprint
+    [propext, Classical.choice, Quot.sound].
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: Solution
+  statements:
+  - source: "Erdos-Moser / erdosproblems.com/96 (disproved by Kruer-Kohlmeyer-Price 2026): ¬ ((fun n => (maxConvexUnitDistances n : ℝ)) =O[atTop] fun n => (n : ℝ))"
+    lean: Erdos96.erdos_96_disproved
+    module: Solution
+    status: proved
+    note: >-
+      Exact Lean theorem conclusion:
+      `¬ ((fun n => (maxConvexUnitDistances n : ℝ)) =O[atTop] fun n => (n : ℝ))`.
+      Proved in Erdos96Proofs.erdos_96_disproved_core by choosing k > max N_0 (2 * C) in
+      Erdos97Proofs.exists_convex_unit_distance k and double-counting ordered unit-distance pairs
+      against Sym2 unordered unit-distance pairs (`A.card * k ≤ 2 * unitDistNum A ≤ 2 * maxConvexUnitDistances A.card`).
+  - source: "Erdos-Fowler-Sos-Wilson (1985, Theorem 2) / erdosproblems.com/903: ∀ p : ℕ, IsPrimePow p → ∀ H : Finset (Finset (Fin (p ^ 2 + p + 1))), H.IsPairwiseBalancedDesign → p ^ 2 + p + 1 < H.card → p ^ 2 + p + 1 + p ≤ H.card"
+    lean: Erdos903.erdos_903
+    module: Solution
+    status: proved
+    note: >-
+      Exact Lean theorem conclusion:
+      `∀ p : ℕ, IsPrimePow p → ∀ H : Finset (Finset (Fin (p ^ 2 + p + 1))), H.IsPairwiseBalancedDesign → p ^ 2 + p + 1 < H.card → p ^ 2 + p + 1 + p ≤ H.card`.
+      Proved in Erdos903Proofs.erdos_903_proof for all integers p >= 2 (via IsPrimePow.two_le) by
+      splitting into Case A (some block has size k >= p + 2, discharged via cross/internal pair
+      identities and integer convexity `(s_e - t)(s_e - t - 1) >= 0` at `t = m / k + 1`) and Case B
+      (all blocks have size <= p + 1, discharged via the Sherman-Morrison right inverse of
+      `N N^T = diag(deg - 1) + J` and finrank pigeonhole on `Phi : (S -> ℝ) ->ₗ[ℝ] ker N × ℝ`).
+  - source: "Komjath / erdosproblems.com/603 (resolved by Chojecki and GPT-5.4 Pro 2026): ∀ C : Cardinal.{0}, ∃ (V : Type) (F : Set (Set V)), (∀ A ∈ F, Cardinal.mk A = ℵ₀) ∧ F.Pairwise (fun (A B : Set V) ↦ Cardinal.mk ↥(A ∩ B) ≠ 2) ∧ ⋃₀ F = Set.univ ∧ ∀ c : V → C.out, ∃ A ∈ F, ∀ x ∈ A, ∀ y ∈ A, c x = c y"
+    lean: Erdos603.erdos_603
+    module: Solution
+    status: proved
+    note: >-
+      Exact Lean theorem conclusion:
+      `∀ C : Cardinal.{0}, ∃ (V : Type) (F : Set (Set V)), (∀ A ∈ F, Cardinal.mk A = ℵ₀) ∧ F.Pairwise (fun (A B : Set V) ↦ Cardinal.mk ↥(A ∩ B) ≠ 2) ∧ ⋃₀ F = Set.univ ∧ ∀ c : V → C.out, ∃ A ∈ F, ∀ x ∈ A, ∀ y ∈ A, c x = c y`.
+      Proved in Erdos603Proofs.erdos_603_proof by taking `V = {e : Finset X // e.card = 2}` on
+      `X = (Order.succ ((2 : Cardinal.{0}) ^ max C ℵ₀)).out`, letting `F` consist of all 2-cliques
+      `cliqueEdges S` over countably infinite subsets `S ⊆ X` (whose intersections `cliqueEdges (S₁ ∩ S₂)`
+      never have cardinality `2` because two distinct edges span at least 3 vertices and >= 3 edges),
+      and establishing `(2 ^ κ)⁺ → (ℵ₀)_C^2` via a zero-ordinal `WellFounded.min` greedy branch tree.
+acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Paul Erdős, Thomas Bloom, Liam Kruer, Jensen Kohlmeyer, Liam Price, Joel C. Fowler, Vera T. Sós, Richard M. Wilson, Péter Komjáth, and Przemek Chojecki.
