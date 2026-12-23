@@ -1,5 +1,5 @@
 /-
-Copyright 2026 Tyler Wildberger.
+Copyright 2026 Tyler Wildberger and Anugya Sood.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module

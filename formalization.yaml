@@ -23,10 +23,18 @@ project:
     `((2 ^ max C ℵ₀)⁺).out` and a zero-ordinal `WellFounded.min` Erdos-Rado ramified tree proof.
     Verified with 0 placeholders, 0 custom axioms, and 0 `native_decide`.
   authors:
-  - Tyler Wildberger
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+  - name: Anugya Sood
+    orcid: 0009-0007-0497-5998
   license: Apache-2.0
   responsible_maintainers:
-  - Tyler Wildberger
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+  - name: Anugya Sood
+    orcid: 0009-0007-0497-5998
 classification:
   arxiv:
   - math.CO
@@ -142,13 +150,14 @@ fidelity:
   divergences: []
 review:
   status: >-
-    Reviewed for character-for-character helper definition and theorem-signature parity with
-    google-deepmind/formal-conjectures commit e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88,
-    zero constant-AST mismatch between Challenge and Solution, canonical Lean identifier formatting
-    in comparator.json, zero native_decide usage, and standard axiom footprint
-    [propext, Classical.choice, Quot.sound].
+    Tyler Wildberger and Anugya Sood reviewed the mathematical problem statements, proof accounts,
+    public exposition, and theorem-signature alignment with google-deepmind/formal-conjectures
+    commit e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88, and inspected the compile-time Audit.lean
+    axiom check, Challenge/Solution constant AST parity verification, and external
+    leanchecker --fresh Solution replay executed by Gemini Carbon.
   reviewers:
   - Tyler Wildberger
+  - Anugya Sood (The Hebrew University of Jerusalem)
 alignment:
   namespace: Solution
   statements:
@@ -186,4 +195,8 @@ alignment:
       `cliqueEdges S` over countably infinite subsets `S ⊆ X` (whose intersections `cliqueEdges (S₁ ∩ S₂)`
       never have cardinality `2` because two distinct edges span at least 3 vertices and >= 3 edges),
       and establishing `(2 ^ κ)⁺ → (ℵ₀)_C^2` via a zero-ordinal `WellFounded.min` greedy branch tree.
-acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Paul Erdős, Thomas Bloom, Liam Kruer, Jensen Kohlmeyer, Liam Price, Joel C. Fowler, Vera T. Sós, Richard M. Wilson, Péter Komjáth, and Przemek Chojecki.
+acknowledgements: >-
+  This research was supported by the Israel Science Foundation within the MAPATZ program
+  (Grant No. 399/23). We also thank Mathlib, Lean 4, The Formal Conjectures Authors, Paul Erdős,
+  Thomas Bloom, Liam Kruer, Jensen Kohlmeyer, Liam Price, Joel C. Fowler, Vera T. Sós,
+  Richard M. Wilson, Péter Komjáth, and Przemek Chojecki.

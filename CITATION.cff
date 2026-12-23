@@ -8,6 +8,10 @@ authors:
   - family-names: Wildberger
     given-names: Tyler
     orcid: "https://orcid.org/0009-0004-8896-0539"
+  - family-names: Sood
+    given-names: Anugya
+    affiliation: "Department of Philosophy, The Hebrew University of Jerusalem"
+    orcid: "https://orcid.org/0009-0007-0497-5998"
 keywords:
   - Lean 4
   - Mathlib

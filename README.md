@@ -1,5 +1,7 @@
 # Erdős Problems #96 (Disproof), #903, and #603: Convex Unit Distances, Block-Count Gaps in Pairwise Balanced Designs, and Unbounded Cardinal Set-Family Coloring (`Lean v4.36.0`)
 
+**Authors:** Tyler Wildberger (ORCID: `0009-0004-8896-0539`) & Anugya Sood (Department of Philosophy, The Hebrew University of Jerusalem; ORCID: `0009-0007-0497-5998`)
+
 Unconditional **Lean `v4.36.0`** formalization over stock `Mathlib` (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) resolving three unformalized dual-repo Erdős problems aligned character-for-character with [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/tree/e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88) commit `e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88`.
 
 ## Verified Public Theorems (`comparator.json`)

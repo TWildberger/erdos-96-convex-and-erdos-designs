@@ -1,6 +1,6 @@
 # Public Exposition & Specification Audit — Erdős Problems #96 (Disproof), #903, and #603
 
-**Author:** Tyler Wildberger (ORCID: `0009-0004-8896-0539`)  
+**Authors:** Tyler Wildberger (ORCID: `0009-0004-8896-0539`) & Anugya Sood (Department of Philosophy, The Hebrew University of Jerusalem; ORCID: `0009-0007-0497-5998`)  
 **Toolchain:** `leanprover/lean4:v4.36.0` · Stock `Mathlib` `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`  
 **Upstream Reference:** `google-deepmind/formal-conjectures` commit `e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88`
 
