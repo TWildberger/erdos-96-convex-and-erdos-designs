@@ -2,25 +2,30 @@ version: v0.4
 project:
   name: "Erdos Problems #96 (Disproof), #903, and #603: Convex Unit Distances, Pairwise Balanced Designs, and Infinite Set-Family Coloring"
   description: >-
-    Unconditional Lean 4.36.0 stock-Mathlib formalization resolving three unformalized dual-repo
-    Erdos problems aligned character for character with google-deepmind/formal-conjectures
-    (commit e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88):
+    Unconditional Lean 4.36.0 stock-Mathlib formalization resolving three Erdos problems in
+    alignment with google-deepmind/formal-conjectures (commit
+    e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88):
     (1) `Erdos96.erdos_96_disproved`, with exact Lean conclusion
-    `¬ ((fun n => (maxConvexUnitDistances n : ℝ)) =O[atTop] fun n => (n : ℝ))`, refuting the
-    linear unit-distance conjecture for convex polygons (marked `@[category research open]` in
-    upstream `FormalConjectures/ErdosProblems/96.lean`) by double-counting unordered `Sym2`
-    unit-distance pairs over the September 2026 Kruer-Kohlmeyer-Price middle-levels convex arc
-    construction (`Erdos97Proofs.exists_convex_unit_distance`);
-    (2) `Erdos903.erdos_903`, with exact Lean conclusion
+    `¬ ((fun n => (maxConvexUnitDistances n : ℝ)) =O[atTop] fun n => (n : ℝ))`, proving the exact
+    logical negation (disproof) of the positive linear unit-distance conjecture `Erdos96.erdos_96`
+    (marked `@[category research open]` in upstream `FormalConjectures/ErdosProblems/96.lean`, with
+    helper definitions `unitDistNum`, `ConvexIndep`, `convexUnitDistanceCounts`, and
+    `maxConvexUnitDistances` copied verbatim) by double-counting unordered `Sym2` unit-distance
+    pairs over the September 2026 Kruer-Kohlmeyer-Price middle-levels convex arc construction
+    (`Erdos97Proofs.exists_convex_unit_distance`);
+    (2) `Erdos903.erdos_903`, matching upstream `FormalConjectures/ErdosProblems/903.lean` and
+    `Finset.IsPairwiseBalancedDesign` character for character with exact Lean conclusion
     `∀ p : ℕ, IsPrimePow p → ∀ H : Finset (Finset (Fin (p ^ 2 + p + 1))), H.IsPairwiseBalancedDesign → p ^ 2 + p + 1 < H.card → p ^ 2 + p + 1 + p ≤ H.card`,
     formalizing Theorem 2 of Erdos, Fowler, Sos, and Wilson (1985) via a quadratic incidence bound
     for blocks of size `≥ p + 2` and a Sherman-Morrison-Wilson incidence-kernel dimension argument
     when all blocks have size `≤ p + 1`; and
-    (3) `Erdos603.erdos_603`, with exact Lean conclusion
+    (3) `Erdos603.erdos_603`, matching upstream `FormalConjectures/ErdosProblems/603.lean`
+    character for character with exact Lean conclusion
     `∀ C : Cardinal.{0}, ∃ (V : Type) (F : Set (Set V)), (∀ A ∈ F, Cardinal.mk A = ℵ₀) ∧ F.Pairwise (fun (A B : Set V) ↦ Cardinal.mk ↥(A ∩ B) ≠ 2) ∧ ⋃₀ F = Set.univ ∧ ∀ c : V → C.out, ∃ A ∈ F, ∀ x ∈ A, ∀ y ∈ A, c x = c y`,
     formalizing the unbounded cardinal chromatic threshold of countably infinite set families
     avoiding intersection size `2` via 2-uniform complete-graph edge hypergraphs on
-    `((2 ^ max C ℵ₀)⁺).out` and a zero-ordinal `WellFounded.min` Erdos-Rado ramified tree proof.
+    `((2 ^ max C ℵ₀)⁺).out` and an Erdos-Rado ramified tree proof constructing its index
+    well-order directly using `WellFounded.min` on `WellOrderingRel`.
     Verified with 0 placeholders, 0 custom axioms, and 0 `native_decide`.
   authors:
   - name: Tyler Wildberger
@@ -118,10 +123,13 @@ related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures/tree/e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88
   relationship: aligns_with
   note: >-
-    Aligns character for character with FormalConjectures/ErdosProblems/{96,903,603}.lean and
-    FormalConjecturesForMathlib/{Geometry/Metric.lean, Geometry/2d.lean,
-    Combinatorics/Hypergraph/Finite.lean} at google-deepmind/formal-conjectures commit
-    e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88.
+    Copies all helper definitions (`unitDistNum`, `unitDistNum_le_choose_two`, `ConvexIndep`,
+    `IsPairwiseBalancedDesign`, `convexUnitDistanceCounts`, `convexUnitDistanceCounts_bddAbove`,
+    `maxConvexUnitDistances`) and the positive theorem signatures `Erdos903.erdos_903` and
+    `Erdos603.erdos_603` character for character from FormalConjectures/ErdosProblems/{96,903,603}.lean
+    and FormalConjecturesForMathlib/ at commit e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88, while
+    `Erdos96.erdos_96_disproved` states and proves the logical negation (disproof) of the pinned
+    upstream open conjecture `Erdos96.erdos_96`.
 status:
   scope: >-
     Complete unconditional Lean 4.36.0 proofs of Erdos96.erdos_96_disproved, Erdos903.erdos_903,
@@ -151,10 +159,12 @@ fidelity:
 review:
   status: >-
     Tyler Wildberger and Anugya Sood reviewed the mathematical problem statements, proof accounts,
-    public exposition, and theorem-signature alignment with google-deepmind/formal-conjectures
-    commit e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88, and inspected the compile-time Audit.lean
-    axiom check, Challenge/Solution constant AST parity verification, and external
-    leanchecker --fresh Solution replay executed by Gemini Carbon.
+    public exposition, character-for-character parity of all copied helper definitions and the
+    positive theorem signatures Erdos903.erdos_903 and Erdos603.erdos_603 with
+    google-deepmind/formal-conjectures commit e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88, and the
+    exact logical-negation relationship of Erdos96.erdos_96_disproved to upstream Erdos96.erdos_96,
+    and inspected the compile-time Audit.lean axiom check, Challenge/Solution constant AST parity
+    verification, and external leanchecker --fresh Solution replay executed by Gemini Carbon.
   reviewers:
   - Tyler Wildberger
   - Anugya Sood (The Hebrew University of Jerusalem)
@@ -194,7 +204,8 @@ alignment:
       `X = (Order.succ ((2 : Cardinal.{0}) ^ max C ℵ₀)).out`, letting `F` consist of all 2-cliques
       `cliqueEdges S` over countably infinite subsets `S ⊆ X` (whose intersections `cliqueEdges (S₁ ∩ S₂)`
       never have cardinality `2` because two distinct edges span at least 3 vertices and >= 3 edges),
-      and establishing `(2 ^ κ)⁺ → (ℵ₀)_C^2` via a zero-ordinal `WellFounded.min` greedy branch tree.
+      and establishing `(2 ^ κ)⁺ → (ℵ₀)_C^2` by constructing the index well-order directly using
+      `WellFounded.min` on `WellOrderingRel` and building a greedy branch tree.
 acknowledgements: >-
   This research was supported by the Israel Science Foundation within the MAPATZ program
   (Grant No. 399/23). We also thank Mathlib, Lean 4, The Formal Conjectures Authors, Paul Erdős,

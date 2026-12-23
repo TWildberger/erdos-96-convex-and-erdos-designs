@@ -28,9 +28,12 @@ public import Mathlib.SetTheory.Cardinal.Ordinal
 
 Inlines the exact upstream definitions `unitDistNum`, `unitDistNum_le_choose_two`, `ℝ²`,
 `EuclideanGeometry.ConvexIndep`, and `Finset.IsPairwiseBalancedDesign` from
-`FormalConjecturesForMathlib/` and states `Erdos96.erdos_96_disproved`, `Erdos903.erdos_903`, and
-`Erdos603.erdos_603` aligned character-for-character with `google-deepmind/formal-conjectures`
-commit `e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88` over stock Mathlib `v4.36.0`.
+`FormalConjecturesForMathlib/` together with `Erdos96.convexUnitDistanceCounts`,
+`Erdos96.convexUnitDistanceCounts_bddAbove`, and `Erdos96.maxConvexUnitDistances` verbatim from
+`google-deepmind/formal-conjectures` commit `e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88`, states
+`Erdos96.erdos_96_disproved` as the logical negation (disproof) of the pinned upstream conjecture
+`Erdos96.erdos_96`, and states `Erdos903.erdos_903` and `Erdos603.erdos_603` character-for-character
+with their pinned upstream theorem signatures over stock Mathlib `v4.36.0`.
 -/
 
 @[expose] public section
